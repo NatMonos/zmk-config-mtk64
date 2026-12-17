@@ -21,6 +21,7 @@
 #include <drivers/behavior.h>
 
 #include <zmk/behavior.h>
+#include <zmk/events/mouse_jiggler_state_changed.h>
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
@@ -90,6 +91,9 @@ static int on_keymap_binding_pressed(struct zmk_behavior_binding *binding,
         k_work_schedule(&data->work, K_NO_WAIT);
         LOG_INF("Mouse jiggler on");
     }
+
+    raise_zmk_mouse_jiggler_state_changed(
+        (struct zmk_mouse_jiggler_state_changed){.active = data->active});
 
     return ZMK_BEHAVIOR_OPAQUE;
 }
