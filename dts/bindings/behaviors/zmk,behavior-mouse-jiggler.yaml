@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+
+description: |
+  Mouse jiggler. Each press toggles it on/off. While on, the pointer is moved
+  by `distance` on the X axis every `interval-ms` and moved back
+  `return-delay-ms` later, keeping the host awake without drifting the cursor.
+  Pair it with a zmk,input-listener whose `device` is this node.
+
+compatible: "zmk,behavior-mouse-jiggler"
+
+include: zero_param.yaml
+
+properties:
+  interval-ms:
+    type: int
+    default: 30000
+    description: Time between jiggles, in milliseconds.
+  return-delay-ms:
+    type: int
+    default: 50
+    description: Time between moving the pointer out and moving it back.
+  distance:
+    type: int
+    default: 1
+    description: How far the pointer is moved on the X axis each jiggle.

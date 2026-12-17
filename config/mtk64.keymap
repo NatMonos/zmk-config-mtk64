@@ -34,6 +34,22 @@
             bindings = <&msc>, <&msc>;
             tap-ms = <20>; // スクロールのタップ時間
         };
+        // マウスジグラー: 押すたびに ON/OFF。ON の間は interval-ms ごとに
+        // カーソルを distance だけ右に動かし、return-delay-ms 後に元に戻す
+        jiggler: mouse_jiggler {
+            compatible = "zmk,behavior-mouse-jiggler";
+            #binding-cells = <0>;
+            display-name = "Mouse Jiggler";
+            interval-ms = <30000>;
+            return-delay-ms = <50>;
+            distance = <1>;
+        };
+    };
+
+    // ジグラーの移動を HID のマウスレポートとして送るためのリスナー
+    jiggler_input_listener {
+        compatible = "zmk,input-listener";
+        device = <&jiggler>;
     };
 };
 
@@ -81,7 +97,7 @@
             display-name = "SNP";
             bindings = <
 &out OUT_USB  &ble_laptop   &ble_ipad     &bt BT_SEL 3  &bt BT_SEL 4  &bt BT_SEL 5
-                                                                    &bt BT_CLR_ALL  &trans  &trans  &trans  &trans  &studio_unlock
+                                                                    &bt BT_CLR_ALL  &jiggler  &trans  &trans  &trans  &studio_unlock
 &trans  &kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                    &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK                                &trans  &mkp MB1  &mkp MB2  &mkp MB3  &kp PSCRN  &trans
 &trans  &mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL      &trans         &trans  &trans  &trans  &trans  &trans  &trans

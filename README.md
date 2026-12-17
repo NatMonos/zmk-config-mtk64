@@ -32,6 +32,12 @@ https://github.com/caksoylar/zmk-rgbled-widget
 - レイヤ−３ スクロールモード　         トラックボールでスクロール
 - レイヤ−６ オートマウスレーイヤー　　　右手キーボードはマウスボタン操作用マッピング　オートマウスレイヤ動作時の遷移先　         
 
+### マウスジグラー
+レイヤー１（SNP）右手最上段の左から２番目のキー（`&jiggler`）で ON/OFF を切り替えます。
+ON の間は 30 秒ごとにカーソルを 1 カウント右に動かして 50ms 後に元に戻し、PC がスリープ・離席状態になるのを防ぎます。
+間隔や移動量は `config/mtk64.keymap` の `jiggler` ノード（`interval-ms` / `return-delay-ms` / `distance`）で変更できます。
+実装は `src/behaviors/behavior_mouse_jiggler.c` です。
+
 ## 各種ブランチについて
 キーボードの構成に応じたブランチのソースを使用してください。
 
